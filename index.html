@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FateNex — Bilingual AI Chinese Metaphysics | 四柱八字 · 紫微斗数 · 六爻 · 奇门遁甲</title>
+  <meta name="description" content="FateNex combines BaZi, Zi Wei Dou Shu, Liu Yao, and Qi Men Dun Jia with grounded AI interpretation. Join the pre-launch TestFlight beta waitlist." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-card: #121826;
+      --bg-card-hover: #172033;
+      --gold: #d6b267;
+      --gold-soft: rgba(214, 178, 103, 0.16);
+      --gold-border: rgba(214, 178, 103, 0.28);
+      --text: #eef2f8;
+      --muted: #9aa6bc;
+      --accent: #6ec4b0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #162038 0%, var(--bg) 58%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0 36px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      object-fit: cover;
+    }
+
+    .lang-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .lang-toggle:hover {
+      background: var(--gold-soft);
+    }
+
+    .hero {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background: linear-gradient(180deg, rgba(11, 15, 23, 0.55) 0%, rgba(11, 15, 23, 0.94) 100%),
+                  url("./assets/banner_pangu.jpg") center/cover no-repeat;
+      padding: 56px 32px 48px;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff8e7 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      max-width: 660px;
+      margin: 0 auto 30px;
+      color: #c8d2e3;
+      font-size: 1.04rem;
+    }
+
+    .waitlist-box {
+      max-width: 540px;
+      margin: 0 auto;
+      background: rgba(18, 24, 38, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="email"], select {
+      flex: 1 1 220px;
+      background: #0c111c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    input[type="email"]:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    button.cta {
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, #e5c47a 0%, #bf9644 100%);
+      color: #12151d;
+      font-weight: 700;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button.cta:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .form-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(110, 196, 176, 0.14);
+      border: 1px solid rgba(110, 196, 176, 0.4);
+      color: #9be8d6;
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--gold-border);
+      background: var(--bg-card-hover);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .pillar {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(214, 178, 103, 0.18);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .pillar strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .pillar span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 24px;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="./assets/avatar_pangu.jpg" alt="FateNex" />
+        <span>FateNex</span>
+      </div>
+      <button class="lang-toggle" id="langBtn" onclick="toggleLang()">English / 中文</button>
+    </header>
+
+    <section class="hero">
+      <span class="badge" data-zh="TestFlight 首批内测招募中 · 免费额度" data-en="Pre-launch TestFlight Beta · Free Early Credits">
+        TestFlight 首批内测招募中 · 免费额度
+      </span>
+      <h1 data-zh="看懂命盘大势，测准眼下决策" data-en="Decode Your Natal Chart. Clarify Real Decisions.">
+        看懂命盘大势，测准眼下决策
+      </h1>
+      <p class="subtitle"
+         data-zh="面向海外华人与双语用户的 AI 东方术数 App。基于精准排盘引擎与真太阳时校正，将四柱八字、紫微斗数、六爻与奇门遁甲翻译成清晰可执行的现代洞察。"
+         data-en="A bilingual AI Chinese metaphysics app built for overseas Chinese and global learners. Grounded on a deterministic chart engine (with True Solar Time) across BaZi, Zi Wei Dou Shu, Liu Yao & Qi Men Dun Jia.">
+        面向海外华人与双语用户的 AI 东方术数 App。基于精准排盘引擎与真太阳时校正，将四柱八字、紫微斗数、六爻与奇门遁甲翻译成清晰可执行的现代洞察。
+      </p>
+
+      <div class="waitlist-box">
+        <!--
+          上线提示：把下面 FORM_ENDPOINT 替换成你的 Formspree / Tally / 后端接口地址即可自动收集邮箱；
+          例如在 https://formspree.io 免费建一个表单，拿到 https://formspree.io/f/xxxxxx 填进下方 JS 里的 FORM_ENDPOINT。
+        -->
+        <form id="waitlistForm">
+          <div class="form-row">
+            <input type="email" id="emailInput" required placeholder="输入你的邮箱接收 TestFlight 邀请 / Enter email" />
+            <select id="platformSelect" aria-label="Platform">
+              <option value="iOS">iOS (TestFlight)</option>
+              <option value="Android">Android (Beta)</option>
+              <option value="Both">iOS + Android</option>
+            </select>
+            <button type="submit" class="cta" data-zh="申请内测名额" data-en="Join Beta Waitlist">申请内测名额</button>
+          </div>
+          <p class="form-note"
+             data-zh="首批开放 100 名海外体验官，赠送长期免费解盘额度 · 绝不发送垃圾邮件"
+             data-en="First 100 beta testers receive free early reading credits · Zero spam, unsubscribe anytime.">
+            首批开放 100 名海外体验官，赠送长期免费解盘额度 · 绝不发送垃圾邮件
+          </p>
+          <div class="success-msg" id="successMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <span class="card-tag" data-zh="场景一 · 测命盘" data-en="Mode 1 · Natal Charts">场景一 · 测命盘</span>
+        <h3 data-zh="四柱八字 + 紫微斗数双系统对照" data-en="BaZi + Zi Wei Dou Shu Cross-Check">四柱八字 + 紫微斗数双系统对照</h3>
+        <p data-zh="支持海外城市真太阳时与夏令时自动校正，一次看清性格底色、十年大运、2027 丁未流年走势与关键事业/感情窗口。"
+           data-en="Automatic True Solar Time & historical DST handling for global cities. See your elemental balance, 10-year Luck Pillars, and 2027 Ding Wei timing clearly.">
+          支持海外城市真太阳时与夏令时自动校正，一次看清性格底色、十年大运、2027 丁未流年走势与关键事业/感情窗口。
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag" data-zh="场景二 · 测事情" data-en="Mode 2 · Event Divination">场景二 · 测事情</span>
+        <h3 data-zh="六爻 + 奇门遁甲，直击当下决策" data-en="Liu Yao + Qi Men Dun Jia for Specific Choices">六爻 + 奇门遁甲，直击当下决策</h3>
+        <p data-zh="面试能不能过、Offer 选哪家、搬家或合作值不值得？针对单件具体事情起卦排局，清晰拆解利好、卡点与行动时机。"
+           data-en="Evaluating a job offer, relocation, interview, or partnership? Cast a question-specific hexagram or Qi Men chart to surface hidden risks and timing.">
+          面试能不能过、Offer 选哪家、搬家或合作值不值得？针对单件具体事情起卦排局，清晰拆解利好、卡点与行动时机。
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag" data-zh="核心引擎 · AI 深度解盘" data-en="Engine · Grounded AI Reading">核心引擎 · AI 深度解盘</span>
+        <h3 data-zh="拒绝大模型瞎编，盘面逻辑有据可查" data-en="Deterministic Math First, Plain-Language AI Second">拒绝大模型瞎编，盘面逻辑有据可查</h3>
+        <p data-zh="先由严谨术数算法完成排盘与神煞计算，再由 AI 结合原局结构中英双语拆解，小白看得懂、行家经得起推敲。"
+           data-en="Every pillar, palace, and transformation is computed deterministically before AI interprets it—readable for beginners, verifiable by practitioners.">
+          先由严谨术数算法完成排盘与神煞计算，再由 AI 结合原局结构中英双语拆解，小白看得懂、行家经得起推敲。
+        </p>
+      </div>
+    </section>
+
+    <section class="pillars">
+      <div class="pillar">
+        <strong data-zh="四柱八字 · BaZi" data-en="BaZi · Four Pillars">四柱八字 · BaZi</strong>
+        <span data-zh="五行喜忌 · 十神大运 · 流年冲合" data-en="Five Elements · Luck Pillars · Annual Clashes">五行喜忌 · 十神大运 · 流年冲合</span>
+      </div>
+      <div class="pillar">
+        <strong data-zh="紫微斗数 · ZWDS" data-en="Zi Wei Dou Shu">紫微斗数 · ZWDS</strong>
+        <span data-zh="十二宫星曜 · 四化飞星 · 事业财帛" data-en="12 Palaces · Four Transformations">十二宫星曜 · 四化飞星 · 事业财帛</span>
+      </div>
+      <div class="pillar">
+        <strong data-zh="六爻占卜 · Liu Yao" data-en="Liu Yao · Six Lines">六爻占卜 · Liu Yao</strong>
+        <span data-zh="具体问事 · 动爻变卦 · 应期参考" data-en="Event Forecasting · Moving Lines">具体问事 · 动爻变卦 · 应期参考</span>
+      </div>
+      <div class="pillar">
+        <strong data-zh="奇门遁甲 · Qi Men" data-en="Qi Men Dun Jia">奇门遁甲 · Qi Men</strong>
+        <span data-zh="九宫八门 · 决策择时 · 风险避坑" data-en="Strategic Timing · Risk Signals">九宫八门 · 决策择时 · 风险避坑</span>
+      </div>
+    </section>
+
+    <footer>
+      <p data-zh="由 盘古道人 | Pangu Taoist 团队打造 · 术数仅供自我探索与决策参考"
+         data-en="Crafted by Pangu Taoist · Traditional metaphysics for reflection & decision support.">
+        由 盘古道人 | Pangu Taoist 团队打造 · 术数仅供自我探索与决策参考
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // 配置你的表单接收接口（例如 Formspree: "https://formspree.io/f/your_id"）
+    // 留空时会在本地浏览器演示成功状态，并提示通过 Reddit DM 确认
+    const FORM_ENDPOINT = "";
+
+    let currentLang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+
+    function applyLang() {
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-zh]").forEach((el) => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+      const emailInput = document.getElementById("emailInput");
+      emailInput.placeholder = currentLang === "zh"
+        ? "输入你的邮箱接收 TestFlight 邀请"
+        : "Enter your email for TestFlight beta access";
+      document.getElementById("langBtn").textContent = currentLang === "zh" ? "English" : "中文";
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      applyLang();
+    }
+
+    document.getElementById("waitlistForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("emailInput").value.trim();
+      const platform = document.getElementById("platformSelect").value;
+      const msgEl = document.getElementById("successMsg");
+
+      if (!email) return;
+
+      if (!FORM_ENDPOINT) {
+        const subject = encodeURIComponent(`FateNex Beta Waitlist (${platform})`);
+        const body = encodeURIComponent(`Hi Pangu Taoist,\n\nPlease add me to the FateNex early beta!\nEmail: ${email}\nPlatform: ${platform}\nSource: Reddit`);
+        msgEl.style.display = "block";
+        msgEl.innerHTML = currentLang === "zh"
+          ? `已登记意向（${email} / ${platform}）！由于当前为首批定向内测，请顺手点此 <a href="https://www.reddit.com/user/comnex-co-uk/" target="_blank" style="color:#d6b267;text-decoration:underline;">前往 Reddit 私信盘古道人</a> 领取 TestFlight 邀请码。`
+          : `Interest noted (${email} / ${platform})! For priority TestFlight access, please also <a href="https://www.reddit.com/user/comnex-co-uk/" target="_blank" style="color:#d6b267;text-decoration:underline;">DM Pangu Taoist on Reddit</a> to claim your early beta spot.`;
+        document.getElementById("emailInput").value = "";
+        return;
+      }
+
+      if (FORM_ENDPOINT) {
+        try {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ email, platform, source: "reddit_prelaunch", lang: currentLang })
+          });
+          if (!res.ok) throw new Error("Submit failed");
+        } catch (err) {
+          msgEl.style.display = "block";
+          msgEl.textContent = currentLang === "zh"
+            ? "提交遇到网络问题，请稍后重试或直接在 Reddit 私信盘古道人。"
+            : "Network error — please try again or DM Pangu Taoist on Reddit.";
+          return;
+        }
+      }
+
+      msgEl.style.display = "block";
+      msgEl.textContent = currentLang === "zh"
+        ? `已收到（${email} / ${platform}）！开放首批 TestFlight 内测时会第一时间发邀请给你。`
+        : `You're on the list (${email} / ${platform})! We'll send your TestFlight invite as soon as beta spots open.`;
+      document.getElementById("emailInput").value = "";
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
