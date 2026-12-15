@@ -364,11 +364,25 @@
   </div>
 
   <script>
-    // 配置你的表单接收接口（例如 Formspree: "https://formspree.io/f/your_id"）
-    // 留空时会在本地浏览器演示成功状态，并提示通过 Reddit DM 确认
-    const FORM_ENDPOINT = "";
+    // FormSubmit AJAX 接口：新报名直接发往 support@comnex.co.uk（激活后可替换为加密随机串）
+    const FORM_ENDPOINT = "https://formsubmit.co/ajax/support@comnex.co.uk";
 
     let currentLang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+
+    function detectSource() {
+      const params = new URLSearchParams(window.location.search);
+      const utm = params.get("utm_source") || params.get("src") || params.get("ref");
+      if (utm) return `UTM:${utm}`;
+      const ref = (document.referrer || "").toLowerCase();
+      if (!ref) return "Direct / In-App Bio";
+      if (ref.includes("facebook.com") || ref.includes("fb.com") || ref.includes("l.facebook")) return "Facebook";
+      if (ref.includes("threads.net") || ref.includes("threads.com")) return "Threads";
+      if (ref.includes("reddit.com") || ref.includes("redd.it")) return "Reddit";
+      if (ref.includes("tiktok.com")) return "TikTok";
+      if (ref.includes("instagram.com")) return "Instagram";
+      if (ref.includes("google.")) return "Google Search";
+      return `Referrer:${ref.slice(0, 80)}`;
+    }
 
     function applyLang() {
       document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
@@ -392,41 +406,53 @@
       const email = document.getElementById("emailInput").value.trim();
       const platform = document.getElementById("platformSelect").value;
       const msgEl = document.getElementById("successMsg");
+      const btnEl = e.target.querySelector("button[type='submit']");
 
       if (!email) return;
 
-      if (!FORM_ENDPOINT) {
-        const subject = encodeURIComponent(`FateNex Beta Waitlist (${platform})`);
-        const body = encodeURIComponent(`Hi Pangu Taoist,\n\nPlease add me to the FateNex early beta!\nEmail: ${email}\nPlatform: ${platform}\nSource: Reddit`);
+      const origBtnText = btnEl.textContent;
+      btnEl.disabled = true;
+      btnEl.textContent = currentLang === "zh" ? "提交中..." : "Submitting...";
+
+      const source = detectSource();
+      const timezone = (() => {
+        try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown"; }
+        catch (_) { return "Unknown"; }
+      })();
+
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `✨ FateNex Beta Waitlist (${platform} · ${source})`,
+            _template: "table",
+            email,
+            platform,
+            source,
+            timezone,
+            language: `${currentLang} (${navigator.language || "unknown"})`,
+            page_url: window.location.href,
+            submitted_at: new Date().toISOString()
+          })
+        });
+        if (!res.ok) throw new Error("Submit failed");
+      } catch (err) {
+        btnEl.disabled = false;
+        btnEl.textContent = origBtnText;
         msgEl.style.display = "block";
-        msgEl.innerHTML = currentLang === "zh"
-          ? `已登记意向（${email} / ${platform}）！由于当前为首批定向内测，请顺手点此 <a href="https://www.reddit.com/user/comnex-co-uk/" target="_blank" style="color:#d6b267;text-decoration:underline;">前往 Reddit 私信盘古道人</a> 领取 TestFlight 邀请码。`
-          : `Interest noted (${email} / ${platform})! For priority TestFlight access, please also <a href="https://www.reddit.com/user/comnex-co-uk/" target="_blank" style="color:#d6b267;text-decoration:underline;">DM Pangu Taoist on Reddit</a> to claim your early beta spot.`;
-        document.getElementById("emailInput").value = "";
+        msgEl.textContent = currentLang === "zh"
+          ? "提交遇到网络波动，请稍后重试，或直接发邮件至 support@comnex.co.uk 锁定内测名额。"
+          : "Network hiccup — please try again, or email support@comnex.co.uk directly to claim your beta spot.";
         return;
       }
 
-      if (FORM_ENDPOINT) {
-        try {
-          const res = await fetch(FORM_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({ email, platform, source: "reddit_prelaunch", lang: currentLang })
-          });
-          if (!res.ok) throw new Error("Submit failed");
-        } catch (err) {
-          msgEl.style.display = "block";
-          msgEl.textContent = currentLang === "zh"
-            ? "提交遇到网络问题，请稍后重试或直接在 Reddit 私信盘古道人。"
-            : "Network error — please try again or DM Pangu Taoist on Reddit.";
-          return;
-        }
-      }
-
+      btnEl.disabled = false;
+      btnEl.textContent = origBtnText;
       msgEl.style.display = "block";
       msgEl.textContent = currentLang === "zh"
-        ? `已收到（${email} / ${platform}）！开放首批 TestFlight 内测时会第一时间发邀请给你。`
-        : `You're on the list (${email} / ${platform})! We'll send your TestFlight invite as soon as beta spots open.`;
+        ? `✅ 报名成功（${email} / ${platform}）！开放首批 TestFlight 内测时会第一时间发邀请到你的邮箱。`
+        : `✅ You're on the list (${email} / ${platform})! We'll send your TestFlight invite as soon as beta spots open.`;
       document.getElementById("emailInput").value = "";
     });
 
