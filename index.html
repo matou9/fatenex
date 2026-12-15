@@ -245,6 +245,158 @@
       color: var(--muted);
     }
 
+    /* Interactive Overseas True Solar Time Calculator */
+    .tst-section {
+      background: linear-gradient(145deg, rgba(20, 29, 48, 0.94) 0%, rgba(12, 18, 30, 0.96) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 28px 26px;
+      margin-bottom: 36px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    .tst-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tst-header h2 {
+      font-size: 1.32rem;
+      color: #fff6df;
+    }
+
+    .tst-pill {
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(110, 196, 176, 0.14);
+      border: 1px solid rgba(110, 196, 176, 0.45);
+      color: var(--accent);
+    }
+
+    .tst-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .tst-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tst-field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .tst-field select,
+    .tst-field input[type="date"],
+    .tst-field input[type="time"] {
+      width: 100%;
+      background: #0b101b;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .tst-field select:focus,
+    .tst-field input:focus {
+      border-color: var(--gold);
+    }
+
+    .tst-dst-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #c8d2e3;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .tst-dst-row input {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+    }
+
+    .tst-result {
+      background: rgba(9, 13, 22, 0.88);
+      border: 1px solid rgba(214, 178, 103, 0.34);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .tst-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tst-metric {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .tst-metric span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .tst-metric strong {
+      font-size: 1.15rem;
+      color: #fff6df;
+    }
+
+    .tst-verdict {
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      line-height: 1.55;
+    }
+
+    .tst-verdict.flip {
+      background: rgba(255, 142, 114, 0.14);
+      border: 1px solid rgba(255, 142, 114, 0.5);
+      color: #ffb6a3;
+    }
+
+    .tst-verdict.safe {
+      background: rgba(110, 196, 176, 0.12);
+      border: 1px solid rgba(110, 196, 176, 0.42);
+      color: #9be8d6;
+    }
+
+    .tst-cta-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--gold);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .tst-cta-link:hover {
+      text-decoration: underline;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -304,6 +456,68 @@
           </p>
           <div class="success-msg" id="successMsg"></div>
         </form>
+      </div>
+    </section>
+
+    <section class="tst-section" id="solarTool">
+      <div class="tst-header">
+        <h2 data-zh="免费实测：海外真太阳时与时辰翻盘校正器" data-en="Free Tool: Overseas True Solar Time & Hour-Pillar Checker">
+          免费实测：海外真太阳时与时辰翻盘校正器
+        </h2>
+        <span class="tst-pill" data-zh="确定性天文算法 · 秒测是否错盘" data-en="Deterministic Astronomy · Instant Check">
+          确定性天文算法 · 秒测是否错盘
+        </span>
+      </div>
+      <p class="tst-desc"
+         data-zh="海外出生（新加坡、欧美、澳新等）或中国西部出生，直接用钟表时间排八字/紫微，时柱误差高达 30%–50%。选择出生城市与钟表时间，立刻验证你的真实时辰："
+         data-en="Born in Singapore, the US, Canada, UK, Europe, or Australia? Standard clock time + DST shifts your BaZi Hour Pillar & Zi Wei 12 Palaces 30%–50% of the time. Check yours instantly:">
+        海外出生（新加坡、欧美、澳新等）或中国西部出生，直接用钟表时间排八字/紫微，时柱误差高达 30%–50%。选择出生城市与钟表时间，立刻验证你的真实时辰：
+      </p>
+
+      <div class="tst-controls">
+        <div class="tst-field">
+          <label for="tstCity" data-zh="出生城市 / Birth City" data-en="Birth City">出生城市 / Birth City</label>
+          <select id="tstCity"></select>
+        </div>
+        <div class="tst-field">
+          <label for="tstDate" data-zh="出生公历日期 / Birth Date" data-en="Birth Date">出生公历日期 / Birth Date</label>
+          <input type="date" id="tstDate" value="1992-08-23" />
+        </div>
+        <div class="tst-field">
+          <label for="tstTime" data-zh="当地钟表时间 / Clock Time" data-en="Local Clock Time">当地钟表时间 / Clock Time</label>
+          <input type="time" id="tstTime" value="15:30" />
+        </div>
+      </div>
+
+      <label class="tst-dst-row">
+        <input type="checkbox" id="tstDst" />
+        <span data-zh="出生当天当地正实行夏令时（DST，钟表拨快 1 小时，如欧美澳夏季 / 中国 1986–1991 夏季）"
+              data-en="Daylight Saving Time (DST) was active on birth date (clock shifted +1 hour ahead)">
+          出生当天当地正实行夏令时（DST，钟表拨快 1 小时，如欧美澳夏季 / 中国 1986–1991 夏季）
+        </span>
+      </label>
+
+      <div class="tst-result" id="tstResult">
+        <div class="tst-metrics">
+          <div class="tst-metric">
+            <span data-zh="真太阳时 / True Solar Time" data-en="True Solar Time">真太阳时 / True Solar Time</span>
+            <strong id="resSolarTime">--:--</strong>
+          </div>
+          <div class="tst-metric">
+            <span data-zh="总天文偏差 / Total Offset" data-en="Total Solar Offset">总天文偏差 / Total Offset</span>
+            <strong id="resOffset">-- min</strong>
+          </div>
+          <div class="tst-metric">
+            <span data-zh="钟表时辰 → 真实时辰" data-en="Clock → True Hour Branch">钟表时辰 → 真实时辰</span>
+            <strong id="resShichen">-- → --</strong>
+          </div>
+        </div>
+        <div class="tst-verdict safe" id="resVerdict"></div>
+        <a href="#waitlistForm" class="tst-cta-link"
+           data-zh="→ 用这个精准真太阳时体验 FateNex 八字＋紫微双盘 AI 解读（点击上方预约免费内测）"
+           data-en="→ Use this exact True Solar Time inside FateNex BaZi + Zi Wei AI (Join free beta above)">
+          → 用这个精准真太阳时体验 FateNex 八字＋紫微双盘 AI 解读（点击上方预约免费内测）
+        </a>
       </div>
     </section>
 
@@ -394,7 +608,136 @@
         ? "输入你的邮箱接收 TestFlight 邀请"
         : "Enter your email for TestFlight beta access";
       document.getElementById("langBtn").textContent = currentLang === "zh" ? "English" : "中文";
+      populateCities(true);
+      updateSolarCalc();
     }
+
+    const CITIES = [
+      { id: "sg", zh: "新加坡 Singapore (103.8°E)", en: "Singapore (103.8°E)", lon: 103.82, std: 120 },
+      { id: "la", zh: "洛杉矶 Los Angeles (-118.2°W)", en: "Los Angeles, US (-118.2°W)", lon: -118.24, std: -120 },
+      { id: "sf", zh: "旧金山 San Francisco (-122.4°W)", en: "San Francisco, US (-122.4°W)", lon: -122.42, std: -120 },
+      { id: "sea", zh: "西雅图 Seattle (-122.3°W)", en: "Seattle, US (-122.3°W)", lon: -122.33, std: -120 },
+      { id: "van", zh: "温哥华 Vancouver (-123.1°W)", en: "Vancouver, CA (-123.1°W)", lon: -123.12, std: -120 },
+      { id: "ny", zh: "纽约 New York (-74.0°W)", en: "New York, US (-74.0°W)", lon: -74.01, std: -75 },
+      { id: "tor", zh: "多伦多 Toronto (-79.4°W)", en: "Toronto, CA (-79.4°W)", lon: -79.38, std: -75 },
+      { id: "chi", zh: "芝加哥 Chicago (-87.6°W)", en: "Chicago, US (-87.6°W)", lon: -87.63, std: -90 },
+      { id: "hou", zh: "休斯顿 Houston (-95.4°W)", en: "Houston, US (-95.4°W)", lon: -95.37, std: -90 },
+      { id: "lon", zh: "伦敦 London (-0.1°W)", en: "London, UK (-0.1°W)", lon: -0.13, std: 0 },
+      { id: "par", zh: "巴黎 Paris (2.4°E)", en: "Paris, FR (2.4°E)", lon: 2.35, std: 15 },
+      { id: "fra", zh: "法兰克福 Frankfurt (8.7°E)", en: "Frankfurt, DE (8.7°E)", lon: 8.68, std: 15 },
+      { id: "kl", zh: "吉隆坡 Kuala Lumpur (101.7°E)", en: "Kuala Lumpur, MY (101.7°E)", lon: 101.69, std: 120 },
+      { id: "syd", zh: "悉尼 Sydney (151.2°E)", en: "Sydney, AU (151.2°E)", lon: 151.21, std: 150 },
+      { id: "mel", zh: "墨尔本 Melbourne (145.0°E)", en: "Melbourne, AU (145.0°E)", lon: 144.96, std: 150 },
+      { id: "akl", zh: "奥克兰 Auckland (174.8°E)", en: "Auckland, NZ (174.8°E)", lon: 174.76, std: 180 },
+      { id: "bj", zh: "北京 Beijing (116.4°E)", en: "Beijing, CN (116.4°E)", lon: 116.41, std: 120 },
+      { id: "sh", zh: "上海 Shanghai (121.5°E)", en: "Shanghai, CN (121.5°E)", lon: 121.47, std: 120 },
+      { id: "hk", zh: "香港 Hong Kong (114.2°E)", en: "Hong Kong (114.2°E)", lon: 114.17, std: 120 },
+      { id: "tpe", zh: "台北 Taipei (121.6°E)", en: "Taipei, TW (121.6°E)", lon: 121.57, std: 120 },
+      { id: "cd", zh: "成都 Chengdu (104.1°E)", en: "Chengdu, CN (104.1°E)", lon: 104.07, std: 120 },
+      { id: "tyo", zh: "东京 Tokyo (139.7°E)", en: "Tokyo, JP (139.7°E)", lon: 139.69, std: 135 }
+    ];
+
+    const SHICHEN = [
+      { zh: "子时 (Zi)", en: "Zi (Rat · 23-01)" },
+      { zh: "丑时 (Chou)", en: "Chou (Ox · 01-03)" },
+      { zh: "寅时 (Yin)", en: "Yin (Tiger · 03-05)" },
+      { zh: "卯时 (Mao)", en: "Mao (Rabbit · 05-07)" },
+      { zh: "辰时 (Chen)", en: "Chen (Dragon · 07-09)" },
+      { zh: "巳时 (Si)", en: "Si (Snake · 09-11)" },
+      { zh: "午时 (Wu)", en: "Wu (Horse · 11-13)" },
+      { zh: "未时 (Wei)", en: "Wei (Goat · 13-15)" },
+      { zh: "申时 (Shen)", en: "Shen (Monkey · 15-17)" },
+      { zh: "酉时 (You)", en: "You (Rooster · 17-19)" },
+      { zh: "戌时 (Xu)", en: "Xu (Dog · 19-21)" },
+      { zh: "亥时 (Hai)", en: "Hai (Pig · 21-23)" }
+    ];
+
+    let lastSolarSummary = "";
+
+    function populateCities(keepSelection) {
+      const sel = document.getElementById("tstCity");
+      const prev = keepSelection ? sel.value : "sg";
+      sel.innerHTML = "";
+      CITIES.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = currentLang === "zh" ? c.zh : c.en;
+        sel.appendChild(opt);
+      });
+      sel.value = prev || "sg";
+    }
+
+    function getShichenIndex(totalMinutes) {
+      const m = ((totalMinutes % 1440) + 1440) % 1440;
+      const h = Math.floor(m / 60);
+      if (h === 23 || h === 0) return 0;
+      return Math.floor((h + 1) / 2);
+    }
+
+    function fmtHHMM(totalMinutes) {
+      const m = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(m / 60)).padStart(2, "0");
+      const mm = String(m % 60).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    function updateSolarCalc() {
+      const cityId = document.getElementById("tstCity").value || "sg";
+      const city = CITIES.find((c) => c.id === cityId) || CITIES[0];
+      const dateStr = document.getElementById("tstDate").value || "1992-08-23";
+      const timeStr = document.getElementById("tstTime").value || "15:30";
+      const isDst = document.getElementById("tstDst").checked;
+
+      const parts = dateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(parts[0] || 1992, (parts[1] || 8) - 1, parts[2] || 23));
+      const startOfYear = new Date(Date.UTC(dt.getUTCFullYear(), 0, 0));
+      const dayOfYear = Math.floor((dt - startOfYear) / 86400000);
+
+      const B = (2 * Math.PI * (dayOfYear - 81)) / 365;
+      const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+      const lonOffset = (city.lon - city.std) * 4;
+      const dstOffset = isDst ? -60 : 0;
+      const totalOffset = lonOffset + eot + dstOffset;
+
+      const [hh, mm] = timeStr.split(":").map(Number);
+      const clockMin = (hh || 0) * 60 + (mm || 0);
+      const solarMin = clockMin + totalOffset;
+      const dayShift = solarMin < 0 ? -1 : solarMin >= 1440 ? 1 : 0;
+
+      const clockIdx = getShichenIndex(clockMin);
+      const solarIdx = getShichenIndex(solarMin);
+      const flipped = clockIdx !== solarIdx || dayShift !== 0;
+
+      const dayTagZh = dayShift === -1 ? "（前一日）" : dayShift === 1 ? "（次日）" : "";
+      const dayTagEn = dayShift === -1 ? " (Prev Day)" : dayShift === 1 ? " (Next Day)" : "";
+      const sign = totalOffset >= 0 ? "+" : "";
+
+      document.getElementById("resSolarTime").textContent =
+        fmtHHMM(solarMin) + (currentLang === "zh" ? dayTagZh : dayTagEn);
+      document.getElementById("resOffset").textContent =
+        `${sign}${Math.round(totalOffset)} min`;
+      document.getElementById("resShichen").textContent =
+        `${SHICHEN[clockIdx][currentLang]} → ${SHICHEN[solarIdx][currentLang]}`;
+
+      const verdictEl = document.getElementById("resVerdict");
+      verdictEl.className = `tst-verdict ${flipped ? "flip" : "safe"}`;
+      if (flipped) {
+        verdictEl.textContent = currentLang === "zh"
+          ? `⚠️ 时柱已翻盘！你的真实太阳时为 ${fmtHHMM(solarMin)}${dayTagZh}（经度偏差 ${lonOffset >= 0 ? "+" : ""}${Math.round(lonOffset)} 分 + 均时差 ${eot >= 0 ? "+" : ""}${eot.toFixed(1)} 分${isDst ? " - 夏令时 60 分" : ""}）。如果你曾直接拿钟表时间排八字或紫微，时柱（甚至日柱/十二宫）极可能全盘排错！`
+          : `⚠️ Hour Pillar Flipped! Your True Solar Time is ${fmtHHMM(solarMin)}${dayTagEn} (longitude ${lonOffset >= 0 ? "+" : ""}${Math.round(lonOffset)}m + EoT ${eot >= 0 ? "+" : ""}${eot.toFixed(1)}m${isDst ? " - 60m DST" : ""}). Standard clock-time calculators or ChatGPT likely gave you the WRONG BaZi Hour Pillar & Zi Wei 12 Palaces!`;
+      } else {
+        verdictEl.textContent = currentLang === "zh"
+          ? `✅ 当前未跨时辰边界（真太阳时 ${fmtHHMM(solarMin)}，偏差 ${sign}${Math.round(totalOffset)} 分），但注意：若出生时间接近单数整点或遇夏令时，仍会直接翻盘。`
+          : `✅ Same Hour Branch (${fmtHHMM(solarMin)} True Solar Time, ${sign}${Math.round(totalOffset)}m offset). Tip: if your birth time is near an odd hour or during DST, always verify before reading BaZi or Zi Wei Dou Shu.`;
+      }
+
+      lastSolarSummary = `${city.id} (${sign}${Math.round(totalOffset)}m, ${flipped ? "FLIPPED" : "same"})`;
+    }
+
+    ["tstCity", "tstDate", "tstTime", "tstDst"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", updateSolarCalc);
+      document.getElementById(id).addEventListener("input", updateSolarCalc);
+    });
 
     function toggleLang() {
       currentLang = currentLang === "zh" ? "en" : "zh";
@@ -431,6 +774,7 @@
             platform,
             source,
             timezone,
+            solar_calc_used: lastSolarSummary || "not_used",
             language: `${currentLang} (${navigator.language || "unknown"})`,
             page_url: window.location.href,
             submitted_at: new Date().toISOString()
